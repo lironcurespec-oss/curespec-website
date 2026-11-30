@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18036469544"></script>
 <script>
@@ -285,6 +290,8 @@ details p{margin-top:10px;color:var(--ink-2);max-width:68ch}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 <div dir="rtl" lang="he" class="has-sticky">
 <script>document.documentElement.classList.add("js")</script>
 
@@ -507,3 +514,5 @@ document.getElementById('lead-form').addEventListener('submit',function(e){
 document.querySelectorAll('.player').forEach(function(p){p.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=p.getAttribute('aria-label');p.replaceChildren(f);p.style.cursor='default'},{once:true})});
 </script>
 </div>
+</body>
+</html>
