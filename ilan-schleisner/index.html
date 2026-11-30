@@ -124,7 +124,10 @@ section{padding-block:clamp(72px,9vw,120px)}
 .btn-ghost:hover{transform:translateY(-2px);border-color:#1a7fe0}
 .btn-ghost svg{width:18px;height:18px;flex:none}
 @media (max-width:760px){.card-split{grid-template-columns:1fr}.card-split .ph{max-width:260px;margin-inline:auto}}
-.facts-line{display:flex;flex-wrap:wrap;row-gap:18px;margin-top:22px}.facts-line div{display:grid;gap:4px;padding-inline:22px;border-inline-start:1px solid var(--line)}.facts-line div:first-child{padding-inline-start:0;border:0}.facts-line b{font-family:var(--f-display);font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,#1a7fe0,#22b59a);-webkit-background-clip:text;background-clip:text;color:transparent}.facts-line span{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}@media (max-width:560px){.facts-line div{padding-inline:0 24px;border:0}}.dark::before{opacity:.45}.light::before{opacity:.4}</style></head>
+.facts-line{display:flex;flex-wrap:wrap;row-gap:18px;margin-top:22px}.facts-line div{display:grid;gap:4px;padding-inline:22px;border-inline-start:1px solid var(--line)}.facts-line div:first-child{padding-inline-start:0;border:0}.facts-line b{font-family:var(--f-display);font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,#1a7fe0,#22b59a);-webkit-background-clip:text;background-clip:text;color:transparent}.facts-line span{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}@media (max-width:560px){.facts-line div{padding-inline:0 24px;border:0}}.dark::before{opacity:.15}.light::before{opacity:.12}
+.page-hero .kidney-deco{position:absolute;inset-inline-end:clamp(-40px,2vw,40px);top:50%;transform:translateY(-50%);width:clamp(180px,22vw,300px);opacity:.5;pointer-events:none}
+@media (max-width:760px){.page-hero .kidney-deco{display:none}}
+</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -147,6 +150,19 @@ section{padding-block:clamp(72px,9vw,120px)}
 <main>
 <section class="page-hero dark">
   <div class="pulse" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="kidney-deco" viewBox="0 0 330 460" aria-hidden="true">
+<defs>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".55" stop-color="#3fc3ff"/><stop offset="1" stop-color="#5fe0c0"/></linearGradient>
+<radialGradient id="kf" cx=".6" cy=".45" r=".7"><stop offset="0" stop-color="#3fc3ff" stop-opacity=".22"/><stop offset="1" stop-color="#3fc3ff" stop-opacity=".02"/></radialGradient>
+<filter id="g"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M170 18C250 10 312 90 314 225C316 360 260 446 180 446C120 446 88 405 98 360C104 330 118 300 118 262L118 200C118 165 100 140 92 110C78 55 112 22 170 18Z" fill="url(#kf)" stroke="url(#k)" stroke-width="2.4" filter="url(#g)"/>
+<path d="M172 40C238 34 290 100 292 225C294 345 248 424 182 424C136 424 112 395 120 360C126 335 138 305 138 265L138 195C138 160 120 135 114 108C104 66 128 42 172 40Z" fill="none" stroke="rgba(143,220,255,.35)" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M118 205C150 205 165 180 185 150L195 160C185 195 175 215 200 232C180 245 185 275 200 305L188 312C168 280 150 255 118 250Z" fill="rgba(143,220,255,.12)" stroke="rgba(143,220,255,.5)"/>
+<g fill="none" stroke-linecap="round" filter="url(#g)">
+<g stroke="#3fc3ff" stroke-width="2.6" opacity=".8"><path d="M0 194C60 194 92 204 118 218"/><path d="M118 218C146 168 142 116 150 66"/><path d="M118 218C174 186 206 146 238 104"/><path d="M118 218C180 210 232 200 278 200"/><path d="M118 218C176 244 226 274 262 312"/><path d="M118 218C146 274 162 322 168 386"/></g>
+</g>
+</svg>
   <div class="wrap">
     <span class="crumb"><a href="../index.html">Home</a> / Team / Ilan Schleisner</span>
     <h1>Ilan Schleisner</h1>
@@ -159,9 +175,9 @@ section{padding-block:clamp(72px,9vw,120px)}
     <div><span class="role">Global Sales Manager</span><h2 style="font-size:clamp(1.8rem,3vw,2.3rem);font-weight:800;margin-top:6px">Ilan Schleisner</h2></div>
     <p class="lead" style="max-width:none">Sales &amp; Business Development Director with over 10 years in medical devices, leading global distributor networks and commercial strategy at OhhMed Medical and Medical Enterprises (Synergo®).</p>
     <div class="facts-line">
-      <div><b>ilans@curespec-int.com</b><span>Email</span></div>
-      <div><b>+972 52-399-0168</b><span>Phone</span></div>
-      <div><b>Yehud-Monosson, Israel</b><span>Location</span></div>
+      <div><span>Email</span><b>ilans@curespec-int.com</b></div>
+      <div><span>Phone</span><b>+972 52-399-0168</b></div>
+      <div><span>Location</span><b>Yehud-Monosson, Israel</b></div>
     </div>
     <div class="card-actions">
       <a class="btn btn-primary" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3ASchleisner%3BIlan%3B%3B%3B%0D%0AFN%3AIlan%20Schleisner%0D%0AORG%3ACurespec%0D%0ATITLE%3AGlobal%20Sales%20Manager%0D%0ATEL%3BTYPE%3DCELL%2CVOICE%3A%2B972523990168%0D%0AEMAIL%3BTYPE%3DINTERNET%3Ailans%40curespec-int.com%0D%0AADR%3BTYPE%3DWORK%3A%3B%3BHaTa%27asiya%20St%2040%3BYehud-Monosson%3B%3B5610103%3BIsrael%0D%0AURL%3Ahttps%3A//www.linkedin.com/in/ilan-schleisner/%0D%0AEND%3AVCARD%0D%0A" download="ilan-schleisner.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M5.5 17c.6-2 2.2-3 3.5-3s2.9 1 3.5 3"/><path d="M14 9h6M14 13h6"/></svg> Save contact</a>
