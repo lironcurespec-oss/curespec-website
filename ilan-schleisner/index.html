@@ -163,14 +163,11 @@ section{padding-block:clamp(72px,9vw,120px)}
 .preview{background:#fff3c4;color:#5b4500;font-size:.85rem;text-align:center;padding:8px 16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.bizcard{padding-block:clamp(60px,8vw,100px)}
-.bizcard .card{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 50px -32px rgba(11,60,140,.45)}
-.bizcard .card img{width:200px;height:200px;object-fit:cover;border-radius:16px}
-.bizcard h1{font-size:2rem}
-.bizcard .role{color:var(--ink-2);font-size:1.05rem;margin-top:6px}
-.bizcard .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-@media (max-width:560px){.bizcard .card{grid-template-columns:1fr;text-align:center}.bizcard .card img{margin-inline:auto}}
-.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.bizcard .wrap{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+.bizcard img{width:200px;height:200px;object-fit:cover;border-radius:16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.bizcard .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bizcard .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+@media (max-width:620px){.bizcard .wrap{grid-template-columns:1fr;text-align:center}.bizcard img{margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -192,18 +189,17 @@ section{padding-block:clamp(72px,9vw,120px)}
   </nav></details>
 </div></header>
 <main>
-<section class="bizcard dark">
+<section class="page-hero dark">
   <div class="wrap">
-    <div class="card rv">
-      <img src="https://images.squarespace-cdn.com/content/v1/677b9d138e359662bf0d3f70/1123af7a-f88d-4ac1-bdcf-26ffe3976cf0/Professional+Salt-and-Pepper+Headshot.png" alt="Ilan Schleisner">
-      <div>
-        <h1>Ilan Schleisner</h1>
-        <p class="role">Global Sales Manager · Curespec</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:ilans@curespec-int.com">Email</a>
-          <a class="btn btn-ghost" href="tel:+972523990168">Call +972 52-399-0168</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ilan-schleisner/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
+    <img src="https://images.squarespace-cdn.com/content/v1/677b9d138e359662bf0d3f70/1123af7a-f88d-4ac1-bdcf-26ffe3976cf0/Professional+Salt-and-Pepper+Headshot.png" alt="Ilan Schleisner">
+    <div>
+      <span class="crumb"><a href="../index.html">Home</a> / Our Team</span>
+      <h1>Ilan Schleisner</h1>
+      <p class="lead">Global Sales Manager at Curespec</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:ilans@curespec-int.com">Email</a>
+        <a class="btn btn-ghost" href="tel:+972523990168">Call +972 52-399-0168</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ilan-schleisner/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </div>
