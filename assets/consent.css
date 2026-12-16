@@ -1,74 +1,144 @@
-/* Curespec cookie consent UI - reuses the active page's own palette variables
-   (--card, --line, --ink, --ink-2, --teal, --glow, --f-display, --f-body, --r)
-   so it matches whichever theme (main site or campaign landing page) it is loaded on. */
+/* Curespec cookie consent UI.
+   Deliberately does NOT use var(--card) or var(--line): on several pages those
+   tokens are translucent (rgba(255,255,255,.55) "glass card" values meant to sit
+   over imagery), which let hero content and animations show through the banner/
+   modal. This file uses fixed, fully opaque surface colors instead, so the
+   consent UI reads the same, solidly, on every page. It still pulls --ink,
+   --ink-2, --teal, --sky and --f-display/--f-body from the page, since those are
+   solid colors/fonts everywhere and keep the consent UI visually tied to each
+   page's own identity. */
+
+#cc-banner,
+#cc-modal{
+  --cc-surface:#ffffff;
+  --cc-surface-2:#f4f8fc;
+  --cc-ink:var(--ink,#0b1f4d);
+  --cc-ink-2:var(--ink-2,#4a5d7e);
+  --cc-border:rgba(11,31,77,.10);
+  --cc-accent:var(--sky,#2aa0e6);
+  --cc-accent-2:var(--sky-ink,#1c80d4);
+}
 
 #cc-banner{
   position:fixed; inset-block-end:0; inset-inline:0; z-index:9999;
-  background:var(--card,#fff); color:var(--ink,#0b1f4d);
-  border-block-start:1px solid var(--line,#d6e7f3);
-  box-shadow:0 -12px 40px -18px rgba(0,0,0,.35);
+  background:var(--cc-surface); color:var(--cc-ink);
+  border-block-start:1px solid var(--cc-border);
+  box-shadow:0 -16px 40px -20px rgba(6,20,58,.35), 0 -2px 0 0 rgba(6,20,58,.04);
   font-family:var(--f-body,system-ui,sans-serif);
-  padding:16px max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+  padding:18px max(20px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-right,0px));
 }
+/* slim brand accent line along the top edge, for a deliberate, "designed" separation
+   from whatever is behind the banner, rather than relying on the border alone */
+#cc-banner::before{
+  content:""; position:absolute; inset-block-start:-3px; inset-inline:0; height:3px;
+  background:linear-gradient(90deg,var(--cc-accent),var(--cc-accent-2));
+}
+
 .cc-banner-inner{
+  position:relative;
   max-width:1180px; margin-inline:auto;
-  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  display:flex; align-items:center; gap:24px; flex-wrap:wrap;
 }
-.cc-banner-text{flex:1 1 320px; min-width:220px}
-.cc-banner-text strong{font-family:var(--f-display,system-ui,sans-serif); font-size:1rem; display:block; margin-block-end:4px}
-.cc-banner-text p{margin:0; font-size:.88rem; line-height:1.5; color:var(--ink-2,#4a5d7e); max-width:62ch}
-.cc-banner-actions{display:flex; gap:10px; flex-wrap:wrap; flex:0 0 auto}
+.cc-banner-text{flex:1 1 360px; min-width:240px}
+.cc-banner-text strong{
+  font-family:var(--f-display,system-ui,sans-serif); font-weight:700;
+  font-size:1rem; display:block; margin-block-end:4px; color:var(--cc-ink);
+}
+.cc-banner-text p{margin:0; font-size:.9rem; line-height:1.55; color:var(--cc-ink-2); max-width:62ch}
+.cc-banner-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:0 0 auto}
 
 .cc-btn{
-  font-family:var(--f-display,system-ui,sans-serif); font-weight:700; font-size:.88rem;
-  border-radius:999px; padding:11px 18px; cursor:pointer; border:2px solid transparent;
-  white-space:nowrap;
+  font-family:var(--f-display,system-ui,sans-serif); font-weight:700; font-size:.9rem;
+  line-height:1; border-radius:999px; padding:13px 22px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; border:1.5px solid transparent; white-space:nowrap;
+  transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
 }
-.cc-btn-primary{background:linear-gradient(135deg,#34aef0,#1c80d4); color:#fff}
-.cc-btn-outline{background:transparent; border-color:var(--line,#d6e7f3); color:var(--ink,#0b1f4d)}
-.cc-btn-ghost{background:transparent; border-color:transparent; color:var(--ink-2,#4a5d7e); text-decoration:underline; padding-inline:8px}
+.cc-btn:hover{transform:translateY(-1px)}
+.cc-btn:focus-visible{outline:2px solid var(--cc-accent); outline-offset:2px}
 
-#cc-backdrop{position:fixed; inset:0; background:rgba(5,15,44,.55); z-index:10000}
+.cc-btn-primary{
+  background:linear-gradient(135deg,var(--cc-accent),var(--cc-accent-2)); color:#fff;
+  box-shadow:0 14px 26px -14px rgba(28,128,212,.65);
+}
+.cc-btn-primary:hover{box-shadow:0 18px 32px -14px rgba(28,128,212,.8)}
+
+.cc-btn-outline{
+  background:var(--cc-surface); border-color:rgba(11,31,77,.22); color:var(--cc-ink);
+  font-weight:700;
+}
+.cc-btn-outline:hover{border-color:var(--cc-accent-2); background:var(--cc-surface-2)}
+
+.cc-btn-ghost{
+  background:transparent; border-color:transparent; color:var(--cc-ink-2);
+  text-decoration:underline; text-underline-offset:3px; font-weight:600; padding-inline:10px;
+}
+.cc-btn-ghost:hover{color:var(--cc-ink)}
+
+#cc-backdrop{position:fixed; inset:0; background:rgba(5,15,44,.55); z-index:10000; backdrop-filter:blur(2px)}
+
 #cc-modal{
   position:fixed; inset-block-end:0; inset-inline:0; z-index:10001;
   margin-inline:auto; max-width:560px; width:calc(100% - 32px);
   inset-block-start:auto;
-  background:var(--card,#fff); color:var(--ink,#0b1f4d);
+  background:var(--cc-surface); color:var(--cc-ink);
   border-radius:var(--r,20px) var(--r,20px) 0 0;
   max-height:min(86vh,720px); overflow-y:auto;
   font-family:var(--f-body,system-ui,sans-serif);
-  box-shadow:0 -20px 60px -20px rgba(0,0,0,.5);
+  box-shadow:0 -24px 60px -20px rgba(6,20,58,.5);
+}
+#cc-modal::before{
+  content:""; position:sticky; top:0; display:block; height:3px; margin-block-end:-3px;
+  background:linear-gradient(90deg,var(--cc-accent),var(--cc-accent-2));
+  border-radius:var(--r,20px) var(--r,20px) 0 0;
 }
 @media (min-width:640px){
   #cc-modal{ inset-block-end:24px; border-radius:var(--r,20px) }
 }
-.cc-modal-inner{padding:22px clamp(18px,4vw,30px) clamp(18px,4vw,30px)}
-.cc-modal-head{display:flex; align-items:center; justify-content:space-between; margin-block-end:14px}
-.cc-modal-head h2{font-family:var(--f-display,system-ui,sans-serif); font-size:1.3rem; font-weight:800; margin:0}
-.cc-close{background:none; border:0; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--ink-2,#4a5d7e); padding:4px 8px}
 
-.cc-row{display:flex; align-items:flex-start; gap:16px; padding-block:14px; border-block-start:1px solid var(--line,#d6e7f3)}
-.cc-row:first-child{border-block-start:0}
+.cc-modal-inner{padding:24px clamp(20px,4vw,32px) clamp(20px,4vw,32px)}
+.cc-modal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-block-end:6px}
+.cc-modal-head h2{font-family:var(--f-display,system-ui,sans-serif); font-size:1.25rem; font-weight:800; margin:0; color:var(--cc-ink)}
+.cc-close{
+  background:var(--cc-surface-2); border:1px solid var(--cc-border); border-radius:999px;
+  width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center;
+  font-size:1.25rem; line-height:1; cursor:pointer; color:var(--cc-ink-2); flex:0 0 auto;
+}
+.cc-close:hover{color:var(--cc-ink); border-color:rgba(11,31,77,.22)}
+
+.cc-modal-body{margin-block-start:12px}
+
+.cc-row{display:flex; align-items:flex-start; gap:16px; padding-block:16px; border-block-start:1px solid var(--cc-border)}
+.cc-row:first-child{border-block-start:0; padding-block-start:10px}
 .cc-row-text{flex:1}
-.cc-row-text strong{display:block; font-family:var(--f-display,system-ui,sans-serif); font-size:.98rem; margin-block-end:3px}
-.cc-row-text p{margin:0; font-size:.85rem; color:var(--ink-2,#4a5d7e); line-height:1.5}
+.cc-row-text strong{display:block; font-family:var(--f-display,system-ui,sans-serif); font-weight:700; font-size:.98rem; margin-block-end:3px; color:var(--cc-ink)}
+.cc-row-text p{margin:0; font-size:.85rem; color:var(--cc-ink-2); line-height:1.55}
 
-.cc-switch{position:relative; display:inline-block; width:46px; height:26px; flex:0 0 auto}
-.cc-switch input{opacity:0; width:0; height:0}
-.cc-switch span{position:absolute; inset:0; background:var(--line,#d6e7f3); border-radius:999px; transition:background .15s; cursor:pointer}
-.cc-switch span::before{content:""; position:absolute; inset-block-start:3px; inset-inline-start:3px; width:20px; height:20px; background:#fff; border-radius:50%; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.cc-switch input:checked + span{background:var(--teal,#76c3ad)}
+.cc-switch{position:relative; display:inline-block; width:46px; height:26px; flex:0 0 auto; margin-block-start:2px}
+.cc-switch input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.cc-switch span{position:absolute; inset:0; background:rgba(11,31,77,.16); border-radius:999px; transition:background-color .15s; pointer-events:none}
+.cc-switch span::before{content:""; position:absolute; inset-block-start:3px; inset-inline-start:3px; width:20px; height:20px; background:#fff; border-radius:50%; transition:transform .15s; box-shadow:0 1px 3px rgba(6,20,58,.35)}
+.cc-switch input:checked + span{background:var(--cc-accent-2)}
 .cc-switch input:checked + span::before{transform:translateX(20px)}
+.cc-switch input:focus-visible + span{outline:2px solid var(--cc-accent); outline-offset:2px}
 [dir="rtl"] .cc-switch input:checked + span::before{transform:translateX(-20px)}
-.cc-switch-locked span{opacity:.6; cursor:default}
-.cc-switch-locked input:checked + span{background:var(--ink-2,#9fb3cc)}
+.cc-switch-locked span{background:rgba(11,31,77,.12)}
+.cc-switch-locked input:checked + span{background:rgba(11,31,77,.3)}
+.cc-switch-locked input{cursor:default}
 
-.cc-modal-actions{display:flex; gap:10px; flex-wrap:wrap; margin-block-start:18px; justify-content:flex-end}
+.cc-modal-actions{display:flex; gap:10px; flex-wrap:wrap; margin-block-start:20px; padding-block-start:18px; border-block-start:1px solid var(--cc-border); justify-content:flex-end}
 
 @media (max-width:640px){
-  .cc-banner-inner{flex-direction:column; align-items:stretch}
+  #cc-banner{padding-block:16px}
+  .cc-banner-inner{flex-direction:column; align-items:stretch; gap:14px}
   .cc-banner-actions{justify-content:stretch}
   .cc-banner-actions .cc-btn{flex:1 1 0}
+  .cc-banner-actions .cc-btn-ghost{flex:1 1 100%; order:-1; padding-block:6px}
   .cc-modal-actions{justify-content:stretch}
   .cc-modal-actions .cc-btn{flex:1 1 0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cc-btn{transition:none}
+  .cc-btn:hover{transform:none}
 }
