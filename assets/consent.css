@@ -1,0 +1,74 @@
+/* Curespec cookie consent UI - reuses the active page's own palette variables
+   (--card, --line, --ink, --ink-2, --teal, --glow, --f-display, --f-body, --r)
+   so it matches whichever theme (main site or campaign landing page) it is loaded on. */
+
+#cc-banner{
+  position:fixed; inset-block-end:0; inset-inline:0; z-index:9999;
+  background:var(--card,#fff); color:var(--ink,#0b1f4d);
+  border-block-start:1px solid var(--line,#d6e7f3);
+  box-shadow:0 -12px 40px -18px rgba(0,0,0,.35);
+  font-family:var(--f-body,system-ui,sans-serif);
+  padding:16px max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+}
+.cc-banner-inner{
+  max-width:1180px; margin-inline:auto;
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+}
+.cc-banner-text{flex:1 1 320px; min-width:220px}
+.cc-banner-text strong{font-family:var(--f-display,system-ui,sans-serif); font-size:1rem; display:block; margin-block-end:4px}
+.cc-banner-text p{margin:0; font-size:.88rem; line-height:1.5; color:var(--ink-2,#4a5d7e); max-width:62ch}
+.cc-banner-actions{display:flex; gap:10px; flex-wrap:wrap; flex:0 0 auto}
+
+.cc-btn{
+  font-family:var(--f-display,system-ui,sans-serif); font-weight:700; font-size:.88rem;
+  border-radius:999px; padding:11px 18px; cursor:pointer; border:2px solid transparent;
+  white-space:nowrap;
+}
+.cc-btn-primary{background:linear-gradient(135deg,#34aef0,#1c80d4); color:#fff}
+.cc-btn-outline{background:transparent; border-color:var(--line,#d6e7f3); color:var(--ink,#0b1f4d)}
+.cc-btn-ghost{background:transparent; border-color:transparent; color:var(--ink-2,#4a5d7e); text-decoration:underline; padding-inline:8px}
+
+#cc-backdrop{position:fixed; inset:0; background:rgba(5,15,44,.55); z-index:10000}
+#cc-modal{
+  position:fixed; inset-block-end:0; inset-inline:0; z-index:10001;
+  margin-inline:auto; max-width:560px; width:calc(100% - 32px);
+  inset-block-start:auto;
+  background:var(--card,#fff); color:var(--ink,#0b1f4d);
+  border-radius:var(--r,20px) var(--r,20px) 0 0;
+  max-height:min(86vh,720px); overflow-y:auto;
+  font-family:var(--f-body,system-ui,sans-serif);
+  box-shadow:0 -20px 60px -20px rgba(0,0,0,.5);
+}
+@media (min-width:640px){
+  #cc-modal{ inset-block-end:24px; border-radius:var(--r,20px) }
+}
+.cc-modal-inner{padding:22px clamp(18px,4vw,30px) clamp(18px,4vw,30px)}
+.cc-modal-head{display:flex; align-items:center; justify-content:space-between; margin-block-end:14px}
+.cc-modal-head h2{font-family:var(--f-display,system-ui,sans-serif); font-size:1.3rem; font-weight:800; margin:0}
+.cc-close{background:none; border:0; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--ink-2,#4a5d7e); padding:4px 8px}
+
+.cc-row{display:flex; align-items:flex-start; gap:16px; padding-block:14px; border-block-start:1px solid var(--line,#d6e7f3)}
+.cc-row:first-child{border-block-start:0}
+.cc-row-text{flex:1}
+.cc-row-text strong{display:block; font-family:var(--f-display,system-ui,sans-serif); font-size:.98rem; margin-block-end:3px}
+.cc-row-text p{margin:0; font-size:.85rem; color:var(--ink-2,#4a5d7e); line-height:1.5}
+
+.cc-switch{position:relative; display:inline-block; width:46px; height:26px; flex:0 0 auto}
+.cc-switch input{opacity:0; width:0; height:0}
+.cc-switch span{position:absolute; inset:0; background:var(--line,#d6e7f3); border-radius:999px; transition:background .15s; cursor:pointer}
+.cc-switch span::before{content:""; position:absolute; inset-block-start:3px; inset-inline-start:3px; width:20px; height:20px; background:#fff; border-radius:50%; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.cc-switch input:checked + span{background:var(--teal,#76c3ad)}
+.cc-switch input:checked + span::before{transform:translateX(20px)}
+[dir="rtl"] .cc-switch input:checked + span::before{transform:translateX(-20px)}
+.cc-switch-locked span{opacity:.6; cursor:default}
+.cc-switch-locked input:checked + span{background:var(--ink-2,#9fb3cc)}
+
+.cc-modal-actions{display:flex; gap:10px; flex-wrap:wrap; margin-block-start:18px; justify-content:flex-end}
+
+@media (max-width:640px){
+  .cc-banner-inner{flex-direction:column; align-items:stretch}
+  .cc-banner-actions{justify-content:stretch}
+  .cc-banner-actions .cc-btn{flex:1 1 0}
+  .cc-modal-actions{justify-content:stretch}
+  .cc-modal-actions .cc-btn{flex:1 1 0}
+}

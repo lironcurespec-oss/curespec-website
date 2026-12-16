@@ -4,41 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://curespec.info/blood-pressure-kidney-treatment">
+<!-- Consent Mode v2 defaults (must run before any tag loads) -->
+<script>
+(function(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem('curespec_consent_v1'));}catch(e){}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{
+    'ad_storage': (c&&c.marketing)?'granted':'denied',
+    'ad_user_data': (c&&c.marketing)?'granted':'denied',
+    'ad_personalization': (c&&c.marketing)?'granted':'denied',
+    'analytics_storage': (c&&c.analytics)?'granted':'denied',
+    'wait_for_update': 500
+  });
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18036469544"></script>
 <script>
- window.dataLayer = window.dataLayer || [];
- function gtag(){dataLayer.push(arguments);}
  gtag('js', new Date());
  gtag('config', 'AW-18036469544');
  gtag('config', 'G-W3R48B8GBL');
 </script>
-
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "w3dtjamm68");
-</script>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1387872630185592');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1387872630185592&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="../assets/consent.css">
+<script src="../assets/consent.js" defer></script>
 
 <!-- Lead conversion helper - fires only after a real successful submit to the leads worker -->
 <script>
@@ -464,7 +455,7 @@ details p{margin-top:10px;color:var(--ink-2);max-width:68ch}
     </div>
     <div class="price-badge"><span>עלות הטיפול המלא:</span><b dir="ltr">12,000 ₪</b></div>
   </div>
-  <form class="form rv" style="--dl:.12s" id="lead-form" novalidate>
+  <form class="form rv" style="--dl:.12s" id="lead-form" novalidate data-clarity-mask="true">
     <div class="f full"><label for="l-name">שם מלא <i>*</i></label><input id="l-name" name="name" autocomplete="name" required></div>
     <div class="f"><label for="l-phone">טלפון <i>*</i></label><input id="l-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required></div>
     <div class="f"><label for="l-email">אימייל</label><input id="l-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
@@ -494,7 +485,7 @@ details p{margin-top:10px;color:var(--ink-2);max-width:68ch}
     <div><h3>מידע</h3><ul><li><a href="#">מדיניות פרטיות</a></li><li><a href="#">תנאי שימוש</a></li><li><a href="../index.html">Curespec (English)</a></li></ul></div>
     <div><h3>עקבו אחרינו</h3><ul><li><a href="https://www.linkedin.com/company/curespec/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Curespec" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@curespec-nps" target="_blank" rel="noopener">YouTube</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 Curespec</span><span>המידע באתר אינו מהווה ייעוץ רפואי. ההתאמה לטיפול נקבעת לאחר הערכה רפואית.</span></div>
+  <div class="foot-bottom"><span>© 2026 Curespec</span><span>המידע באתר אינו מהווה ייעוץ רפואי. ההתאמה לטיפול נקבעת לאחר הערכה רפואית. · <a href="#" class="cc-settings-link">הגדרות עוגיות</a></span></div>
 </div></footer>
 
 <div class="sticky-cta"><a class="btn btn-primary" href="#inquiry">בדיקת התאמה ללא התחייבות</a></div>

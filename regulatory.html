@@ -1,14 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Consent Mode v2 defaults (must run before any tag loads) -->
+<script>
+(function(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem('curespec_consent_v1'));}catch(e){}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{
+    'ad_storage': (c&&c.marketing)?'granted':'denied',
+    'ad_user_data': (c&&c.marketing)?'granted':'denied',
+    'ad_personalization': (c&&c.marketing)?'granted':'denied',
+    'analytics_storage': (c&&c.analytics)?'granted':'denied',
+    'wait_for_update': 500
+  });
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3R48B8GBL"></script>
 <script>
- window.dataLayer = window.dataLayer || [];
- function gtag(){dataLayer.push(arguments);}
  gtag('js', new Date());
  gtag('config', 'G-W3R48B8GBL');
 </script>
+<link rel="stylesheet" href="assets/consent.css">
+<script src="assets/consent.js" defer></script>
 
 <meta charset="utf-8">
 <link rel="canonical" href="https://curespec.info/regulatory.html">
@@ -194,7 +211,7 @@ section{padding-block:clamp(72px,9vw,120px)}
     <div><h3>Explore</h3><ul><li><a href="about.html">About</a></li><li><a href="technology.html">Our Product</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="investors.html">Investors</a></li></ul></div>
     <div><h3>Follow us on</h3><ul><li><a href="https://www.linkedin.com/company/curespec/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Curespec" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@curespec-nps" target="_blank" rel="noopener">YouTube</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 Curespec</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="regulatory.html" aria-current="page">Global Regulatory Information</a></span></div>
+  <div class="foot-bottom"><span>© 2026 Curespec</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="regulatory.html" aria-current="page">Global Regulatory Information</a> · <a href="#" class="cc-settings-link">Cookie Settings</a></span></div>
 </div></footer>
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
