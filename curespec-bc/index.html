@@ -76,10 +76,27 @@ section{padding-block:clamp(44px,7vw,80px)}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(135deg,#3fc3ff,#1a7fe0);color:#fff;box-shadow:0 0 0 1px rgba(143,220,255,.4),0 16px 36px -14px rgba(63,195,255,.85);border:0}
 .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
-.logo{display:block;width:150px;flex:none}
-.logo img{width:100%;display:block}
+.logo{display:block;width:168px;flex:none}
+.logo img{width:100%;display:block;aspect-ratio:600/149;object-fit:contain}
 .top{position:sticky;top:0;z-index:20;background:rgba(5,15,44,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.nav{display:flex;gap:28px;margin-inline-start:auto;align-items:center;font-weight:500;font-size:.95rem;color:var(--on-d)}
+.nav>a,.dd>button{color:var(--on-d);text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;padding:0;display:flex;gap:7px;align-items:center}
+.dd{position:relative}
+.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd-menu{position:absolute;top:calc(100% + 14px);inset-inline-start:-16px;min-width:220px;background:#0b1c47;border:1px solid var(--line-d);border-radius:14px;padding:8px;display:none;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.dd-menu::before{content:"";position:absolute;inset:-16px 0 auto;height:16px}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
+.dd-menu a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--on-d-2)}
+.dd-menu a:hover{background:rgba(63,195,255,.1);color:#fff}
+.top .btn{padding:10px 20px;font-size:.92rem}
+.menu{display:none;margin-inline-start:auto}
+.menu summary{list-style:none;cursor:pointer;color:#fff;font-family:var(--f-mono);font-size:.85rem;letter-spacing:.1em;padding:8px 14px;border:1px solid var(--line-d);border-radius:10px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:fixed;inset-inline:0;top:72px;background:#07163b;border-bottom:1px solid var(--line-d);padding:10px 20px 22px;display:grid;max-height:calc(100vh - 72px);overflow:auto}
+.menu nav b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--cyan);margin-top:16px}
+.menu nav a{padding:11px 0;color:#fff;text-decoration:none;border-bottom:1px solid var(--line-d)}
+@media (max-width:980px){.nav,.top .btn{display:none}.menu{display:block}}
 .pulse{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .pulse i{position:absolute;inset-inline-end:10%;top:40%;width:560px;height:560px;margin:-280px -280px 0 0;border-radius:50%;border:1px solid rgba(143,220,255,.4);transform:scale(.15);opacity:0;animation:ring 8s linear infinite}
 .pulse i:nth-child(2){animation-delay:2s}.pulse i:nth-child(3){animation-delay:4s}.pulse i:nth-child(4){animation-delay:6s}
@@ -125,16 +142,33 @@ section{padding-block:clamp(44px,7vw,80px)}
 .toast{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);background:#0b1c47;color:#fff;font-size:.82rem;padding:8px 14px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;border:1px solid var(--line-d)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.foot{background:var(--deep);color:var(--on-d-2);padding-block:40px 24px;font-size:.88rem;border-top:1px solid var(--line-d)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.foot{background:var(--deep);color:var(--on-d-2);padding-block:64px 30px;font-size:.93rem;border-top:1px solid var(--line-d)}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot h3{font-family:var(--f-mono);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .foot a{color:var(--on-d-2);text-decoration:none}.foot a:hover{color:#fff}
-.foot-logo{width:110px;opacity:.8}
+.foot-bottom{margin-top:44px;border-top:1px solid var(--line-d);padding-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:860px){.foot-top{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-top{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="https://curespec.info" aria-label="Curespec"><img src="../assets/logo.png" width="600" height="149" alt="Curespec"></a>
+  <a class="logo" href="../index.html" aria-label="Curespec home"><img src="../assets/logo.png" width="600" height="149" alt="Curespec"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html">What</a>
+    <div class="dd"><button type="button" aria-haspopup="true">Who</button><div class="dd-menu"><a href="../about.html">About</a><a href="../team.html">Our Team</a><a href="../global.html">Curespec Global</a></div></div>
+    <div class="dd"><button type="button" aria-haspopup="true">How</button><div class="dd-menu"><a href="../technology.html">Our Product</a><a href="../faqs.html">FAQs</a></div></div>
+    <div class="dd"><button type="button" aria-haspopup="true">Contact Us</button><div class="dd-menu"><a href="../investors.html">Investors</a><a href="../private-inquiry.html">Private Inquiry</a><a href="../contact.html">Do you have a question?</a></div></div>
+  </nav>
+  <a class="btn btn-primary" href="#connect">Get in touch</a>
+  <details class="menu"><summary>MENU</summary><nav aria-label="Mobile">
+    <a href="../index.html">What</a>
+    <b>WHO</b><a href="../about.html">About</a><a href="../team.html">Our Team</a><a href="../global.html">Curespec Global</a>
+    <b>HOW</b><a href="../technology.html">Our Product</a><a href="../faqs.html">FAQs</a>
+    <b>CONTACT US</b><a href="../investors.html">Investors</a><a href="../private-inquiry.html">Private Inquiry</a><a href="../contact.html">Do you have a question?</a>
+  </nav></details>
 </div></header>
 
 <main>
@@ -186,7 +220,7 @@ section{padding-block:clamp(44px,7vw,80px)}
   </div>
 </section>
 
-<section class="dark" style="padding-block:clamp(36px,6vw,60px)">
+<section class="dark" id="connect" style="padding-block:clamp(36px,6vw,60px)">
   <div class="wrap">
     <div class="head" style="margin-bottom:22px"><span class="tag">Stay connected</span><h2 style="color:#fff">Follow &amp; get in touch</h2></div>
     <div class="connect">
@@ -201,8 +235,13 @@ section{padding-block:clamp(44px,7vw,80px)}
 </main>
 
 <footer class="foot"><div class="wrap">
-  <a href="https://curespec.info" aria-label="Curespec"><img class="foot-logo" src="../assets/logo.png" width="600" height="149" alt="Curespec"></a>
-  <span>© 2026 Curespec · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms &amp; Conditions</a></span>
+  <div class="foot-top">
+    <div style="display:grid;gap:16px;align-content:start"><a class="logo" href="../index.html" aria-label="Curespec home"><img src="../assets/logo.png" width="600" height="149" alt="Curespec"></a><p>Lowering Blood Pressure<br>Through Kidney-Targeted Innovation</p></div>
+    <div><h3>Location</h3><p>HaTa'asiya St 40,<br>Yehud-Monosson, 5610103,<br>Israel</p></div>
+    <div><h3>Explore</h3><ul><li><a href="../about.html">About</a></li><li><a href="../technology.html">Our Product</a></li><li><a href="../faqs.html">FAQs</a></li><li><a href="../investors.html">Investors</a></li></ul></div>
+    <div><h3>Follow us on</h3><ul><li><a href="https://www.linkedin.com/company/curespec/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/Curespec" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@curespec-nps" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Curespec</span><span><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms &amp; Conditions</a> · <a href="../regulatory.html">Global Regulatory Information</a></span></div>
 </div></footer>
 
 <script>
